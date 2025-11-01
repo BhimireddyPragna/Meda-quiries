@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PickWithUs 🎬 | Find Your Perfect Movie</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- HEADER -->
+  <header>
+    <h1>🎬 PickWithUs</h1>
+    <p>Select your favorite genre and find the perfect movie!</p>
+  </header>
+
+  <!-- GENRE BUTTONS -->
+  <section id="genres">
+    <button onclick="showMovies('romance')">💖 Romance</button>
+    <button onclick="showMovies('sciFi')">🚀 Sci-Fi</button>
+    <button onclick="showMovies('thriller')">😱 Thriller</button>
+    <button onclick="showMovies('action')">🔥 Action</button>
+    <button onclick="showMovies('comedy')">😂 Comedy</button>
+  </section>
+
+  <!-- MOVIE LIST SECTION -->
+  <section id="movie-list"></section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Made with ❤️ by <span>PickWithUs</span> | © 2025</p>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    const movies = {
+      romance: ["La La Land", "Titanic", "The Notebook", "Alaipayuthey", "Dear Comrade"],
+      sciFi: ["Interstellar", "Inception", "The Matrix", "Gravity", "Avatar"],
+      thriller: ["Shutter Island", "Drishyam", "Memories", "Kahani", "Psycho"],
+      action: ["John Wick", "Baahubali", "KGF", "Mad Max", "Die Hard"],
+      comedy: ["Hera Pheri", "3 Idiots", "Golmaal", "The Mask", "Deadpool"]
+    };
+
+    function showMovies(genre) {
+      const movieList = document.getElementById("movie-list");
+      movieList.innerHTML = ""; // Clear previous content
+
+      movies[genre].forEach(movie => {
+        const card = document.createElement("div");
+        card.classList.add("movie-card");
+        card.innerHTML = `<h3>${movie}</h3>`;
+        movieList.appendChild(card);
+      });
+    }
+  </script>
+</body>
+</html>
